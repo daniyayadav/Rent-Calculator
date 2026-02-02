@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rent Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Rent Calculator</h2>
+
+    <form method="POST">
+        <input type="number" name="rent" placeholder="Hostel / Flat Rent" required>
+        <input type="number" name="food" placeholder="Food Amount" required>
+        <input type="number" name="electricity_spend" placeholder="Electricity Units" required>
+        <input type="number" name="charge_per_unit" placeholder="Charge per Unit" required>
+        <input type="number" name="persons" placeholder="Number of Persons" required>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if output is not none %}
+        <p>Each person will pay = ₹ {{ output }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
